@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/eduardo/SourcesNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj": {}
+    "/home/juanedo/Sources/solicitudesDotNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj": {}
   },
   "projects": {
-    "/home/eduardo/SourcesNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj": {
+    "/home/juanedo/Sources/solicitudesDotNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/eduardo/SourcesNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj",
+        "projectUniqueName": "/home/juanedo/Sources/solicitudesDotNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj",
         "projectName": "Solicitudes.Domain",
-        "projectPath": "/home/eduardo/SourcesNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj",
-        "packagesPath": "/home/eduardo/.nuget/packages/",
-        "outputPath": "/home/eduardo/SourcesNet/SolicitudesDotNet/src/Solicitudes.Domain/obj/",
+        "projectPath": "/home/juanedo/Sources/solicitudesDotNet/SolicitudesDotNet/src/Solicitudes.Domain/Solicitudes.Domain.csproj",
+        "packagesPath": "/home/juanedo/.nuget/packages/",
+        "outputPath": "/home/juanedo/Sources/solicitudesDotNet/SolicitudesDotNet/src/Solicitudes.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/eduardo/.nuget/NuGet/NuGet.Config"
+          "/home/juanedo/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -53,7 +53,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.130/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
