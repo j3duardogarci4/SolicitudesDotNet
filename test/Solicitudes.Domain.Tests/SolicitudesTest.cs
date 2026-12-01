@@ -63,4 +63,18 @@ public class SolicitudTests
 
     Assert.Equal("sedeOrigenId", excepcion.ParamName);
    }
+
+   [Theory]
+   [InlineData("")]
+   [InlineData("   ")]
+   public void CrearSolicitud_SinDescripcion_DebeFallar(string descripcion)
+   {
+        var excepcion = Assert.Throws<ArgumentException>(() =>
+            new Solicitud(
+                descripcion,
+                Guid.NewGuid(),
+                Guid.NewGuid()));
+
+        Assert.Equal("descripcion", excepcion.ParamName);
+   }
 }

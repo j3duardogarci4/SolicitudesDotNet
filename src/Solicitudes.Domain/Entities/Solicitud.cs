@@ -10,6 +10,22 @@ public class Solicitud
     public EstadoSolicitud Estado { get; private set; }
     public Guid UsuarioCreadorId { get; private set; }
     public Guid SedeOrigenId {get; private set;}
+    public DateTime? FechaTomaConocimiento { get; private set; }
+
+    public void RegistrarTomaConocimiento(Guid usuarioId)
+    {
+        if (usuarioId != UsuarioCreadorId)
+            throw new ArgumentException(
+                "Solo el usuario creador puede registrar el conocimiento del rechazo.",
+                nameof(usuarioId));
+
+        if (Estado != EstadoSolicitud.Rechazada)
+            throw new InvalidOperationException(
+                "Solo se puede registrar el conocimiento de una solicitud rechazada.");
+
+        FechaTomaConocimientoRechazo = DateTime.UtcNow;
+        Estado = EstadoSolicitud.Cerrada;
+    }
 
     public Solicitud(string descripcion, Guid usuarioCreadorId, Guid sedeOrigenId)
     {
@@ -24,6 +40,11 @@ public class Solicitud
                 "La sede de origen es obligatoria.",
                 nameof(sedeOrigenId));
         
+        if (string.IsNullOrWhiteSpace(descripcion))
+            throw new ArgumentException(
+                "La descripción es obligatoria.",
+                nameof(descripcion));
+
         Id = Guid.NewGuid();
         Descripcion = descripcion;
         FechaCreacion = DateTime.UtcNow;
