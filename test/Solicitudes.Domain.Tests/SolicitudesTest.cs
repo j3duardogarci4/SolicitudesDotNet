@@ -77,4 +77,103 @@ public class SolicitudTests
 
         Assert.Equal("descripcion", excepcion.ParamName);
    }
+   [Fact]
+public void EnviarSolicitud_DebeCambiarEstadoAEnviada()
+{
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        Guid.NewGuid(),
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+
+    Assert.Equal(EstadoSolicitud.Enviada, solicitud.Estado);
 }
+
+[Fact]
+public void IniciarRevision_DebeCambiarEstadoAEnRevision()
+{
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        Guid.NewGuid(),
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+    solicitud.IniciarRevision();
+
+    Assert.Equal(EstadoSolicitud.EnRevision, solicitud.Estado);
+}
+[Fact]
+public void AprobarSolicitud_DebeCambiarEstadoAAprobada()
+{
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        Guid.NewGuid(),
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+    solicitud.IniciarRevision();
+    solicitud.Aprobar();
+
+    Assert.Equal(EstadoSolicitud.Aprobada, solicitud.Estado);
+}
+
+[Fact]
+public void RechazarSolicitud_DebeCambiarEstadoARechazada()
+{
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        Guid.NewGuid(),
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+    solicitud.IniciarRevision();
+    solicitud.Rechazar();
+
+    Assert.Equal(EstadoSolicitud.Rechazada, solicitud.Estado);
+}
+
+
+
+[Fact]
+public void RegistrarTomaConocimiento_SolicitudAprobada_DebeCerrarSolicitud()
+{
+    var usuarioId = Guid.NewGuid();
+
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        usuarioId,
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+    solicitud.IniciarRevision();
+    solicitud.Aprobar();
+
+    solicitud.RegistrarTomaConocimiento(usuarioId);
+
+    Assert.Equal(EstadoSolicitud.Cerrada, solicitud.Estado);
+    Assert.NotNull(solicitud.FechaTomaConocimiento);
+}
+
+[Fact]
+public void RegistrarTomaConocimiento_SolicitudRechazada_DebeCerrarSolicitud()
+{
+    var usuarioId = Guid.NewGuid();
+
+    var solicitud = new Solicitud(
+        "Solicitud de prueba",
+        usuarioId,
+        Guid.NewGuid());
+
+    solicitud.Enviar();
+    solicitud.IniciarRevision();
+    solicitud.Rechazar();
+
+    solicitud.RegistrarTomaConocimiento(usuarioId);
+
+    Assert.Equal(EstadoSolicitud.Cerrada, solicitud.Estado);
+    Assert.NotNull(solicitud.FechaTomaConocimiento);
+}
+
+}
+

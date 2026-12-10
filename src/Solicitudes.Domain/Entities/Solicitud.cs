@@ -19,11 +19,11 @@ public class Solicitud
                 "Solo el usuario creador puede registrar el conocimiento del rechazo.",
                 nameof(usuarioId));
 
-        if (Estado != EstadoSolicitud.Rechazada)
+        if (Estado != EstadoSolicitud.Aprobada &&  Estado != EstadoSolicitud.Rechazada)
             throw new InvalidOperationException(
-                "Solo se puede registrar el conocimiento de una solicitud rechazada.");
+            "Solo se puede registrar el conocimiento de una solicitud aprobada o rechazada.");
 
-        FechaTomaConocimientoRechazo = DateTime.UtcNow;
+        FechaTomaConocimiento = DateTime.UtcNow;
         Estado = EstadoSolicitud.Cerrada;
     }
 
@@ -52,4 +52,42 @@ public class Solicitud
         UsuarioCreadorId = usuarioCreadorId;
         SedeOrigenId = sedeOrigenId;
     }
+
+    public void Enviar()
+{
+    if (Estado != EstadoSolicitud.Borrador)
+        throw new InvalidOperationException(
+            "Solo se puede enviar una solicitud en borrador.");
+
+    Estado = EstadoSolicitud.Enviada;
+}
+
+public void IniciarRevision()
+{
+    if (Estado != EstadoSolicitud.Enviada)
+        throw new InvalidOperationException(
+            "Solo se puede iniciar la revisión de una solicitud enviada.");
+
+    Estado = EstadoSolicitud.EnRevision;
+}
+
+public void Aprobar()
+{
+    if (Estado != EstadoSolicitud.EnRevision)
+        throw new InvalidOperationException(
+            "Solo se puede aprobar una solicitud en revisión.");
+
+    Estado = EstadoSolicitud.Aprobada;
+}
+
+public void Rechazar()
+{
+    if (Estado != EstadoSolicitud.EnRevision)
+        throw new InvalidOperationException(
+            "Solo se puede rechazar una solicitud en revisión.");
+
+    Estado = EstadoSolicitud.Rechazada;
+}
+
+
 }
